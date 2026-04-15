@@ -1,0 +1,12 @@
+# Under .cursor/: commit workflow source only (scripts, templates, rules).
+# Ignore regenerable / machine-local outputs per workspace conventions.
+
+# Generated Jira exports, bundles, AI JSON, attachment extracts, Excel, etc.
+generated/
+
+# Optional media scratch (task-specific images, large binaries)
+media/
+
+# Python bytecode if any appears under scripts/
+**/__pycache__/
+*.py[cod]

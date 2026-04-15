@@ -1,0 +1,33 @@
+---
+description: Regenerate Jira workflow AI results when analysis bundle is newer
+globs:
+  - ".cursor/generated/**"
+  - ".cursor/scripts/jira_rr_workflow_gui.py"
+alwaysApply: false
+---
+
+# Jira workflow — AI result must not be older than analysis bundle
+
+## Paths
+
+- Analysis bundles: `.cursor/generated/AI analysis and Results/<ISSUE_KEY>_analysis_bundle.json`
+- AI results: `.cursor/generated/AI analysis and Results/<ISSUE_KEY>_ai_result.json`
+- Legacy AI result (still supported by GUI): `.cursor/generated/<ISSUE_KEY>_ai_result.json`
+
+## Staleness rule
+
+Before answering from or editing `*_ai_result.json`, or before advising on a Jira issue that uses these files:
+
+1. If the **bundle file is missing**, generate or obtain the bundle first (GUI: Generate Analysis Bundle).
+2. If `*_ai_result.json` is **missing**, or its **last-modified time is older** than `*_analysis_bundle.json` for the same `ISSUE_KEY`, treat the AI result as **stale**.
+3. When stale: **do not** treat the existing `*_ai_result.json` as current. **Regenerate** it by analyzing the **latest** `*_analysis_bundle.json` and writing a new `*_ai_result.json` that matches the GUI schema (`data_analysis`, `technical_analysis`, `current_vs_proposed_changes`, etc. per `jira_analysis_gui_schema.json` if present).
+
+## What cannot be automated without an LLM
+
+The GUI and filesystem can **detect** staleness (bundle newer than result), but **Cursor does not auto-run** analysis in the background. Regeneration still requires **a Cursor chat/agent run** (or another tool) that actually produces the JSON.
+
+## Agent behavior when the user opens Jira workflow work
+
+- If the user asks about an issue and both files exist, **check staleness** (compare mtimes or `generated_at` in the bundle vs file age).
+- If stale, **regenerate** `*_ai_result.json` from the bundle **in this session** unless the user explicitly says to skip.
+- After writing the new file, remind the user to use **Load+Apply AI Result JSON** in the GUI (or reopen the issue tab for auto-load).

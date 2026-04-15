@@ -1,0 +1,275 @@
+"""
+Cached component names from Jira filter R&R_Components.
+
+Fetched: 2026-04-13  (109 components, 1580 issues scanned)
+
+This list is the *union* of every distinct Jira component seen on issues in that
+filter (BASE, Microcfx, DOC, CFX, …). For R&R *product* scope only, see
+rr_team_scoped_components.py (CFX line + small IMS adjacency set).
+
+Rule:
+  If a suggested component is NOT in RR_COMPONENTS, call it out.
+
+Refresh:
+  python refresh_rr_components_cache.py
+"""
+
+FILTER_NAME = "R&R_Components"
+FETCHED_ON = "2026-04-13"
+ISSUE_SAMPLE_SIZE = 1580
+
+RR_COMPONENTS = [
+    "AcvTool",
+    "BASE - CMRepo",
+    "BASE - Middleware",
+    "BASE - NSN Esymac",
+    "BASE - OAM Agents",
+    "BASE - OEM SECURITY",
+    "BASE - Postgre SQL",
+    "BASE - RHEL",
+    "BASE - RHEL OS",
+    "BASE - SWRepo",
+    "BASE - TSP GUI",
+    "BFD",
+    "Base - CAF IP Routing",
+    "Base - FM Agent",
+    "Base - FMProcessor",
+    "Base - MW AUDIT RECOVERY",
+    "Base - MW DPDK",
+    "Base - MW DYNAMIC COUNTER",
+    "Base - MW ELK",
+    "Base - MW EVENT",
+    "Base - MW IPALIAS",
+    "Base - MW NM COM",
+    "Base - MW SECURITY",
+    "Base - MW STATISTIC COUNTER",
+    "Base - MW TICKET",
+    "Base - MW TOOLS",
+    "Base - MW TSP Proxy",
+    "Base - OAM CM",
+    "Base - OEM Integration",
+    "Base - VI Upgrade",
+    "Base - Virtual Platform",
+    "CFX - Admin Process",
+    "CFX - CSCF All Components",
+    "CFX - CSCF BGCF Charging",
+    "CFX - CSCF Boarder Gateway Control Function",
+    "CFX - CSCF Customizing",
+    "CFX - CSCF DB-Interface",
+    "CFX - CSCF IBCF Charging",
+    "CFX - CSCF IP-Dispatcher",
+    "CFX - CSCF Lawful Interception",
+    "CFX - CSCF PCSCF Charging",
+    "CFX - CSCF Platform related components",
+    "CFX - CSCF Postpaid Charging",
+    "CFX - CSCF Registration Components",
+    "CFX - CSCF SCSCF Charging",
+    "CFX - CSCF Security",
+    "CFX - CSCF Subscriber Tracing Agent",
+    "CFX - CSCF TCP Dispatcher",
+    "CFX - CSCF-DNS-Core",
+    "CFX - CSCF-I-Role",
+    "CFX - CSCF-Overload Control",
+    "CFX - CSCF-P-Role Gq Sess Mgr",
+    "CFX - CSCF-P-Role Registration Manager",
+    "CFX - CSCF-P-Role Session Manager",
+    "CFX - CSCF-P-Role-SA-Manager",
+    "CFX - CSCF-S-Role-Registration-Manager",
+    "CFX - CSCF-S-Role-SC",
+    "CFX - CSCF-S-Role-Session-Manager",
+    "CFX - CSCF-SAPI",
+    "CFX - CSCF-SDP-Parser",
+    "CFX - CSCF-SIP-TA-Handling",
+    "CFX - CSCF-UDP Dispatcher",
+    "CFX - FEE Emergency",
+    "CFX - FEE Stack",
+    "CFX - FEE Transcoding",
+    "CFX - HTTPCS",
+    "CFX - ICM Tools",
+    "CFX - IPF-Dispatcher",
+    "CFX - IPSec-Dispatcher",
+    "CFX - Internode Communication Manager",
+    "CFX - Node Monitor",
+    "CFX - Performance",
+    "CFX - Persistence Manager",
+    "CFX - Rtta Realtime traffica application",
+    "CFX \u2013 LCR VM",
+    "CFX-CSCF-STI-AS",
+    "CFX-CSCF-STI-VS",
+    "CFX-vtap-edgeProxy",
+    "DBM",
+    "DBSH",
+    "DOC - Customer Documentation",
+    "Envoy",
+    "FRS - Feature Request Specification",
+    "ICM",
+    "IMS - AuditRecovery BB",
+    "IMS - CLI Tool",
+    "IMS - Consul BB",
+    "IMS - HTTPSV",
+    "IMS - IPRoute BB",
+    "IMS - Trace Analyze Tools",
+    "IMS \u2013 Diameter Dispatcher",
+    "IpSecd",
+    "KPP",
+    "Kafka",
+    "LGF_Documentation",
+    "Microcfx \u2013 NCOM Adaptation",
+    "Microcfx-CRDB",
+    "Microcfx-Deployment",
+    "Microcfx-ImageBuild",
+    "Microcfx-NetAct",
+    "Microcfx-OAMClients",
+    "Microcfx-Opcli",
+    "Microcfx-PlaTo",
+    "Microcfx-Resources",
+    "Microcfx-Security",
+    "Microcfx-Upgrade",
+    "Monitoring Tool",
+    "PM",
+    "Vnfrm",
+]
+
+RR_COMPONENT_COUNTS = {
+    "AcvTool": 19,
+    "BASE - CMRepo": 4,
+    "BASE - Middleware": 81,
+    "BASE - NSN Esymac": 2,
+    "BASE - OAM Agents": 9,
+    "BASE - OEM SECURITY": 6,
+    "BASE - Postgre SQL": 5,
+    "BASE - RHEL": 3,
+    "BASE - RHEL OS": 5,
+    "BASE - SWRepo": 1,
+    "BASE - TSP GUI": 1,
+    "BFD": 2,
+    "Base - CAF IP Routing": 9,
+    "Base - FM Agent": 3,
+    "Base - FMProcessor": 3,
+    "Base - MW AUDIT RECOVERY": 16,
+    "Base - MW DPDK": 17,
+    "Base - MW DYNAMIC COUNTER": 1,
+    "Base - MW ELK": 57,
+    "Base - MW EVENT": 5,
+    "Base - MW IPALIAS": 2,
+    "Base - MW NM COM": 2,
+    "Base - MW SECURITY": 2,
+    "Base - MW STATISTIC COUNTER": 1,
+    "Base - MW TICKET": 5,
+    "Base - MW TOOLS": 2,
+    "Base - MW TSP Proxy": 8,
+    "Base - OAM CM": 6,
+    "Base - OEM Integration": 4,
+    "Base - VI Upgrade": 1,
+    "Base - Virtual Platform": 1,
+    "CFX - Admin Process": 6,
+    "CFX - CSCF All Components": 82,
+    "CFX - CSCF BGCF Charging": 1,
+    "CFX - CSCF Boarder Gateway Control Function": 1,
+    "CFX - CSCF Customizing": 1,
+    "CFX - CSCF DB-Interface": 5,
+    "CFX - CSCF IBCF Charging": 4,
+    "CFX - CSCF IP-Dispatcher": 179,
+    "CFX - CSCF Lawful Interception": 6,
+    "CFX - CSCF PCSCF Charging": 1,
+    "CFX - CSCF Platform related components": 22,
+    "CFX - CSCF Postpaid Charging": 7,
+    "CFX - CSCF Registration Components": 1,
+    "CFX - CSCF SCSCF Charging": 14,
+    "CFX - CSCF Security": 5,
+    "CFX - CSCF Subscriber Tracing Agent": 22,
+    "CFX - CSCF TCP Dispatcher": 25,
+    "CFX - CSCF-DNS-Core": 93,
+    "CFX - CSCF-I-Role": 3,
+    "CFX - CSCF-Overload Control": 50,
+    "CFX - CSCF-P-Role Gq Sess Mgr": 1,
+    "CFX - CSCF-P-Role Registration Manager": 6,
+    "CFX - CSCF-P-Role Session Manager": 1,
+    "CFX - CSCF-P-Role-SA-Manager": 1,
+    "CFX - CSCF-S-Role-Registration-Manager": 6,
+    "CFX - CSCF-S-Role-SC": 6,
+    "CFX - CSCF-S-Role-Session-Manager": 4,
+    "CFX - CSCF-SAPI": 24,
+    "CFX - CSCF-SDP-Parser": 1,
+    "CFX - CSCF-SIP-TA-Handling": 2,
+    "CFX - CSCF-UDP Dispatcher": 7,
+    "CFX - FEE Emergency": 3,
+    "CFX - FEE Stack": 3,
+    "CFX - FEE Transcoding": 1,
+    "CFX - HTTPCS": 2,
+    "CFX - ICM Tools": 182,
+    "CFX - IPF-Dispatcher": 8,
+    "CFX - IPSec-Dispatcher": 112,
+    "CFX - Internode Communication Manager": 44,
+    "CFX - Node Monitor": 2,
+    "CFX - Performance": 8,
+    "CFX - Persistence Manager": 14,
+    "CFX - Rtta Realtime traffica application": 23,
+    "CFX \u2013 LCR VM": 3,
+    "CFX-CSCF-STI-AS": 5,
+    "CFX-CSCF-STI-VS": 2,
+    "CFX-vtap-edgeProxy": 1,
+    "DBM": 36,
+    "DBSH": 44,
+    "DOC - Customer Documentation": 28,
+    "Envoy": 5,
+    "FRS - Feature Request Specification": 3,
+    "ICM": 145,
+    "IMS - AuditRecovery BB": 5,
+    "IMS - CLI Tool": 4,
+    "IMS - Consul BB": 89,
+    "IMS - HTTPSV": 1,
+    "IMS - IPRoute BB": 5,
+    "IMS - Trace Analyze Tools": 1,
+    "IMS \u2013 Diameter Dispatcher": 5,
+    "IpSecd": 6,
+    "KPP": 20,
+    "Kafka": 59,
+    "LGF_Documentation": 24,
+    "Microcfx \u2013 NCOM Adaptation": 1,
+    "Microcfx-CRDB": 3,
+    "Microcfx-Deployment": 24,
+    "Microcfx-ImageBuild": 1,
+    "Microcfx-NetAct": 3,
+    "Microcfx-OAMClients": 2,
+    "Microcfx-Opcli": 1,
+    "Microcfx-PlaTo": 1,
+    "Microcfx-Resources": 9,
+    "Microcfx-Security": 3,
+    "Microcfx-Upgrade": 5,
+    "Monitoring Tool": 72,
+    "PM": 2,
+    "Vnfrm": 55,
+}
+
+_RR_SET = {name.lower(): name for name in RR_COMPONENTS}
+
+def is_in_rr_components(name: str) -> bool:
+    return name.lower() in _RR_SET
+
+def normalize_rr_component(name: str) -> str | None:
+    return _RR_SET.get(name.lower())
+
+def validate_suggested_components(suggested: list[str]) -> dict:
+    valid = []
+    invalid = []
+    for name in suggested:
+        if is_in_rr_components(name):
+            valid.append(normalize_rr_component(name) or name)
+        else:
+            invalid.append(name)
+    return {
+        "valid": valid,
+        "invalid": invalid,
+        "all_valid": len(invalid) == 0,
+    }
+
+if __name__ == "__main__":
+    import sys
+    args = sys.argv[1:]
+    if not args:
+        print(f"RR_COMPONENTS cache: {len(RR_COMPONENTS)} components (fetched {FETCHED_ON})")
+    else:
+        result = validate_suggested_components(args)
+        print(result)
+

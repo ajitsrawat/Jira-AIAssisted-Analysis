@@ -1,0 +1,17 @@
+---
+description: Keep Cursor-generated artifacts under .cursor
+alwaysApply: true
+---
+
+# Cursor-generated files location
+
+When creating **new Cursor/AI-generated files** (drafts, transcripts, scratch notes, auto-generated exports, helper scripts, generated PPT/PDF/JSON/code artifacts, etc.) for this repo or a sibling project folder:
+
+1. **Default path:** store generated outputs under **`.cursor/generated/`** in the **same project directory** you are working in (the local folder for that task).
+2. **Scripts/code helpers:** store runnable Python/shell/helper code under **`.cursor/scripts/`**; default their outputs to **`.cursor/generated/`**.
+3. **Templates/config stubs:** store generated templates (JSON/YAML/config skeletons) under **`.cursor/templates/`**.
+4. **Media inputs/outputs:** store generated or task-specific media files under **`.cursor/media/`**.
+5. **Naming:** use descriptive names and avoid scattering generated files in project root or product source directories.
+6. **Exception:** if the user explicitly asks to place output somewhere else, or asks for a real product code/content change in normal source paths, follow that request.
+
+If the user explicitly requests a different output path, follow their path.
